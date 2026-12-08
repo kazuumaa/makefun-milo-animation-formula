@@ -14,8 +14,10 @@ const FORMULA = [
 ].join("\n");
 
 const text = FORMULA.trim();
-if (text.length < 1 || text.length > 1000) {
-  console.error(`gate failed: entry is ${text.length} chars, must be 1-1000`);
+if (text.length < 1 || text.length > 1000 || !/\S/.test(text)) {
+  console.error(
+    `gate failed: entry is ${text.length} chars (must be 1-1000, not only whitespace)`
+  );
   process.exit(1);
 }
 
